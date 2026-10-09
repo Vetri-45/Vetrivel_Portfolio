@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vetrivel B | Java Full Stack Developer and Aspiring AI Engineer</title>
+<meta name="description" content="Portfolio of Vetrivel B, an IT student building Java full stack projects and learning LLMs, RAG and agentic AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="icon" type="image/x-icon" href="./portfolio.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5F9;--surface:#fff;--ink:#0E2238;--mute:#4A5D73;--line:#CBD6E2;--accent:#00796B;--on:#fff;--tint:#E3EEF2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1724;--surface:#122436;--ink:#E8F0F8;--mute:#9FB3C8;--line:#254058;--accent:#3DDBC4;--on:#06222A;--tint:#16314A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1724;--surface:#122436;--ink:#E8F0F8;--mute:#9FB3C8;--line:#254058;--accent:#3DDBC4;--on:#06222A;--tint:#16314A;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'IBM Plex Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font:800 20px 'Bricolage Grotesque',sans-serif;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:6px 2px;border-bottom:2px solid transparent}
+nav a.l.on{color:var(--ink);border-color:var(--accent)}
+#theme{border:1px solid var(--line);background:var(--surface);border-radius:999px;width:40px;height:40px;font-size:18px}
+.btn{display:inline-block;border:1.5px solid var(--ink);background:transparent;border-radius:10px;padding:11px 20px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+section{padding:84px 0 0}
+h2{font-size:clamp(30px,4.6vw,44px);margin-bottom:10px}
+.sub{color:var(--mute);margin:0 0 30px;max-width:60ch}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding-top:56px}
+h1{font-size:clamp(46px,8vw,86px);font-weight:800;letter-spacing:-.025em}
+.role{font:600 clamp(20px,3vw,26px)/1.3 'Bricolage Grotesque',sans-serif;margin:14px 0 18px;min-height:1.4em;color:var(--accent)}
+.cur{display:inline-block;width:2px;height:1em;background:var(--accent);margin-left:3px;vertical-align:-3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.hero p{max-width:52ch;color:var(--mute);margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.demo{background:var(--surface);border:1.5px solid var(--ink);border-radius:18px;padding:20px;box-shadow:7px 7px 0 var(--accent)}
+.demo h3{font-size:20px;margin-bottom:4px}
+.demo .sm{font-size:14px;color:var(--mute);margin:0 0 14px}
+.nodes{display:grid;gap:8px;margin-bottom:14px}
+.node{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;transition:background .25s,border-color .25s}
+.node b{display:block;font-size:15px}
+.node span{font-size:13px;color:var(--mute)}
+.node i{font:600 14px 'Bricolage Grotesque',sans-serif;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--ink)}
+.node.on{background:var(--tint);border-color:var(--accent)}
+.node.on i{background:var(--accent);color:var(--on)}
+.info{font-size:14.5px;min-height:3.2em;margin:0 0 12px}
+#log{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--tint);border-radius:10px;padding:10px 12px;min-height:84px;margin:0 0 14px;color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 16px;font-weight:500;font-size:15px}
+.tab[aria-selected="true"],.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;min-height:120px;align-content:flex-start}
+.chip{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;font-weight:600;transition:border-color .15s,transform .15s}
+.chip:hover{border-color:var(--accent);transform:translateY(-2px)}
+.note{margin-top:14px;padding:14px 18px;border-left:4px solid var(--accent);background:var(--tint);border-radius:0 12px 12px 0;color:var(--ink);font-size:15.5px}
+.pj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+#plist{display:grid;gap:8px}
+.pi{display:flex;justify-content:space-between;gap:10px;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;font-weight:600}
+.pi small{font-weight:400;color:var(--mute)}
+.pi[aria-current="true"]{border-color:var(--accent);background:var(--tint);box-shadow:inset 4px 0 0 var(--accent)}
+#pd{background:var(--surface);border:1.5px solid var(--ink);border-radius:18px;padding:26px;position:sticky;top:84px}
+#pd h3{font-size:28px;margin-bottom:10px}
+#pd p{margin:0 0 16px}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tg span{background:var(--tint);border-radius:6px;padding:3px 10px;font-size:14px;font-weight:500}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 22px 18px}
+.tl li:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.tl b{display:block}.tl span{color:var(--mute);font-size:15px}
+.rk{display:grid;gap:12px}
+.rank{display:flex;align-items:center;gap:14px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.rank em{font:800 22px 'Bricolage Grotesque',sans-serif;font-style:normal;min-width:62px;color:var(--accent)}
+.rank span{color:var(--mute);font-size:15px;display:block}
+.rank:hover{border-color:var(--accent)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.lk{display:block;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;transition:border-color .15s,transform .15s}
+.lk:hover{border-color:var(--accent);transform:translateY(-3px)}
+.lk b{display:block;font-size:17px}.lk span{color:var(--mute);font-size:14.5px;word-break:break-all}
+.ct{background:var(--ink);color:var(--bg);border-radius:22px;padding:38px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.ct h2{margin-bottom:8px}.ct p{margin:0;opacity:.85}
+.ct .b{display:grid;gap:10px}
+.cp{display:flex;justify-content:space-between;align-items:center;gap:12px;background:transparent;border:1.5px solid color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg);border-radius:12px;padding:13px 16px;text-align:left;font-weight:500;word-break:break-all}
+.cp:hover{border-color:var(--bg)}.cp small{font-weight:600;white-space:nowrap}
+footer{padding:50px 0 44px;color:var(--mute);font-size:14.5px;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:40}
+#toast.s{opacity:1;transform:translate(-50%,0)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.exc{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:18px 20px}
+.exc h3{font-size:22px;margin-bottom:6px}.exc p{margin:0;color:var(--mute);font-size:16px}
+.rag h3{font-size:22px}.qa{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}
+.qa input{flex:1;min-width:200px;font:inherit;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.ck{display:grid;gap:8px;margin:14px 0}
+.ck div{font-size:14.5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);display:flex;justify-content:space-between;gap:12px;transition:background .3s,border-color .3s}
+.ck div.hit{border-color:var(--accent);background:var(--tint)}.ck small{color:var(--mute);white-space:nowrap}
+.mono{font:13px/1.55 ui-monospace,Menlo,Consolas,monospace;background:var(--tint);border-radius:10px;padding:10px 12px;margin:0 0 12px;white-space:pre-wrap}
+.ans{font-weight:500;margin:0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.hero>div:first-child{transform:translateY(calc(var(--py,0)*.14px))}
+.hero>.demo{transform:translateY(calc(var(--py,0)*-.06px))}
+@media (max-width:860px){.ex,.hero,.pj,.two,.ct{grid-template-columns:1fr}#pd{position:static}nav a.l{display:none}.ct{padding:26px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none}.hero>div:first-child,.hero>.demo{transform:none}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><div class="wrap"><a class="logo" href="#top">Vetrivel B</a>
+<a class="l" href="#projects">Projects</a><a class="l" href="#skills">Skills</a><a class="l" href="#ai">LLM and RAG</a><a class="l" href="#journey">Education</a><a class="l" href="#contact">Contact</a>
+<button id="theme" aria-label="Switch between light and dark theme">◐</button></div></nav>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Vetrivel B</h1>
+<div class="role" aria-live="off"><span id="role">Java Full Stack Developer</span><span class="cur"></span></div>
+<p>IT student from Salem, Tamil Nadu. I build full stack projects that combine logic, usability and clean design, and I am now studying LLMs, Generative AI and Agentic AI.</p>
+<div class="cta"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<div class="demo">
+<h3>Follow one request</h3>
+<p class="sm">A sketch of how the tools I am learning fit together. Tap any step, or send a request.</p>
+<div class="nodes" id="nodes"></div>
+<p class="info" id="info">Tap a step to see what it does.</p>
+<div id="log" aria-live="polite">Waiting for a request...</div>
+<button class="btn p" id="send">Send a request</button>
+</div>
+</div>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<p class="sub">Nine projects, from console games to a blockchain voting system. Filter the list, then pick one.</p>
+<div class="tabs" id="filters" role="group" aria-label="Filter projects"></div>
+<div class="pj"><div id="plist"></div><article id="pd" aria-live="polite"></article></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills</h2>
+<p class="sub">Pick a group to see what is in it.</p>
+<div class="tabs" id="stabs" role="tablist"></div>
+<div class="chips" id="schips" role="tabpanel"></div>
+<div class="note" id="snote"></div>
+<p class="sub" style="margin:26px 0 0">Languages I speak: Tamil (fluent) and English (professional communication).</p>
+</div></section>
+
+<section id="ai"><div class="wrap">
+<h2>LLMs and RAG</h2>
+<p class="sub">What I am studying right now, with a small demo you can try.</p>
+<div class="ex">
+<div class="exc"><h3>LLM</h3><p>A large language model writes text by predicting what comes next. It is fluent, but it only knows what it was trained on and can make things up.</p></div>
+<div class="exc"><h3>RAG</h3><p>Retrieval-augmented generation looks up the most relevant documents first and gives them to the model with the question, so the answer is grounded in real data.</p></div>
+</div>
+<div class="demo rag">
+<h3>Ask the documents about me</h3>
+<p class="sm">A RAG flow simulated in your browser with simple keyword matching. No real model runs here.</p>
+<div class="tabs" id="qs"></div>
+<form class="qa" id="qf"><input id="qi" placeholder="Ask something, e.g. What is he learning?" aria-label="Your question"><button class="btn p" type="submit">Ask</button></form>
+<div class="ck" id="ck"></div>
+<div class="mono" id="prm">The prompt sent to the model will appear here.</div>
+<p class="ans" id="ans"></p>
+</div>
+</div></section>
+
+<section id="journey"><div class="wrap two">
+<div>
+<h2>Education</h2>
+<p class="sub">Studying at Muthayammal Engineering College, Tamil Nadu.</p>
+<ul class="tl">
+<li><b>B.Tech, Information Technology</b><span>Muthayammal Engineering College. Expected 2028.</span></li>
+<li><b>Higher Secondary, 12th grade (2024)</b><span>Govt. Higher Secondary School, Sukkampatti, Salem</span></li>
+<li><b>Higher Secondary, 11th grade (2023)</b><span>Govt. Higher Secondary School, Sukkampatti, Salem</span></li>
+<li><b>Secondary, 10th grade (2022)</b><span>Govt. Higher Secondary School, Sukkampatti, Salem</span></li>
+</ul>
+</div>
+<div>
+<h2>Achievements</h2>
+<p class="sub">School ranks.</p>
+<div class="rk">
+<div class="rank"><em>1st</em><div><b>School rank</b><span>11th grade, 2023</span></div></div>
+<div class="rank"><em>3rd</em><div><b>School rank</b><span>12th grade, 2024</span></div></div>
+<div class="rank"><em>3rd</em><div><b>School rank</b><span>10th grade, 2022</span></div></div>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Find me online</h2>
+<p class="sub">Code, practice and profiles.</p>
+<div class="links">
+<a class="lk" href="https://github.com/Vetri4533" target="_blank" rel="noopener"><b>GitHub</b><span>Vetri4533</span></a>
+<a class="lk" href="https://linkedin.com/in/vetrivel-b-b59583352" target="_blank" rel="noopener"><b>LinkedIn</b><span>vetrivel-b-b59583352</span></a>
+<a class="lk" href="https://leetcode.com/u/Vetri_45/" target="_blank" rel="noopener"><b>LeetCode</b><span>Vetri_45</span></a>
+<a class="lk" href="https://www.codechef.com/users/vetrivel45" target="_blank" rel="noopener"><b>CodeChef</b><span>vetrivel45</span></a>
+<a class="lk" href="https://www.hackerrank.com/profile/YKOS26CC005" target="_blank" rel="noopener"><b>HackerRank</b><span>YKOS26CC005</span></a>
+</div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+<div class="ct">
+<div><h2>Let's work together</h2><p>Looking for an internship or a first role in Java full stack or AI engineering. Tap a detail to copy it.</p></div>
+<div class="b">
+<button class="cp" data-c="vetrisharma4533@gmail.com"><span>vetrisharma4533@gmail.com</span><small>Copy</small></button>
+<button class="cp" data-c="+91 7397161721"><span>+91 7397161721</span><small>Copy</small></button>
+</div>
+</div>
+</div></section>
+</main>
+<footer>&copy; 2026 Vetrivel B</footer>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const root=document.documentElement;
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('s');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('s'),1800)}
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const n=dark?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+
+/* role typing */
+const roles=['Java Full Stack Developer','Aspiring AI Engineer','Information Technology Student'];
+(function(){const el=$('#role');if(RM){el.textContent=roles[0]+' and '+roles[1];return}
+let r=0,c=0,del=false;(function tick(){const w=roles[r];el.textContent=w.slice(0,c);
+if(!del&&c===w.length){del=true;return setTimeout(tick,1700)}
+if(del&&c===0){del=false;r=(r+1)%roles.length}
+c+=del?-1:1;setTimeout(tick,del?28:60)})()})();
+
+/* request demo */
+const steps=[
+['B','Browser','React','A React page sends the request to the API.','POST /ask from the browser'],
+['A','API','Spring Boot + JWT','Spring Boot checks the JWT and accepts the request.','JWT verified, request accepted'],
+['Q','Queue','RabbitMQ','RabbitMQ holds the job so the API can answer fast and the work happens in the background.','Job placed on the queue'],
+['W','Worker','Java, JDBC, SQL','A Java worker picks up the job and reads the data it needs from a SQL database over JDBC.','Worker read the data over JDBC'],
+['M','Model','LLM, RAG, Spring AI','Spring AI sends the retrieved context to an LLM (RAG) and returns the answer.','LLM answered using retrieved context']];
+const nodes=$('#nodes');
+steps.forEach((s,i)=>{const b=document.createElement('button');b.className='node';b.innerHTML=`<i>${s[0]}</i><div><b>${s[1]}</b><span>${s[2]}</span></div>`;
+b.onclick=()=>{if(!busy)show(i)};nodes.append(b)});
+let busy=false;
+function show(i){[...nodes.children].forEach((n,j)=>n.classList.toggle('on',j===i));$('#info').textContent=steps[i][3]}
+$('#send').onclick=function(){if(busy)return;busy=true;const log=$('#log');log.textContent='';this.disabled=true;
+steps.forEach((s,i)=>setTimeout(()=>{show(i);log.textContent+=(i?'\n':'')+'✓ '+s[4];log.style.whiteSpace='pre-wrap';
+if(i===steps.length-1){busy=false;this.disabled=false;this.textContent='Send another request'}},(RM?0:i*850)))};
+
+/* projects */
+const P=[
+['Blockchain Voting System','Full stack','https://github.com/Vetri-45/BLockchain','A secure online voting platform built for transparent, tamper-resistant elections. It uses JWT and OTP verification to confirm voters and SHA-256 hashing to protect each vote.',['Spring Boot','React','JWT','OTP','SHA-256']],
+['Employee Management System','Full stack','https://github.com/Vetri4533/EMS-Application','A full stack application that manages employee records, departments and attendance, with role-based access control and HR dashboards.',['Java','SQL']],
+['Product Inventory System','Full stack','https://github.com/Vetri4533/Product-Inventory-Managament-System','An inventory tool with full CRUD operations, real-time product search, automated low-stock alerts and reporting.',['CRUD','Search','Reports']],
+['Student Management System','Full stack','https://github.com/Vetri4533/Student_Management_System','A full stack academic portal to manage student profiles, grade records and course enrollment.',['CRUD','Records']],
+['Quiz Application','Web','https://github.com/Vetri4533/Quiz-Application','An interactive JavaScript quiz with dynamic question rendering, live score tracking and timed sessions.',['JavaScript']],
+["Vetri's ChatBot",'AI','https://github.com/Vetri-45/vetris-bot-frontend','A sample AI chatbot that answers basic-level questions. It was my first step into building AI applications.',['AI','Chatbot']],
+['Random Number Game','Java','https://github.com/Vetri4533/Random-Number-Game','A Java console game with higher/lower hints and attempt tracking, built to practise core logic and loops.',['Java','Logic']],
+['Basic Calculator','Java','https://github.com/Vetri4533/Basic-Calculator','A Core Java command-line calculator for all arithmetic operations, with input validation and exception handling.',['Core Java','Exceptions']],
+['Personal Portfolio Website','Web','https://euphonious-nasturtium-d7d6b4.netlify.app/','My first portfolio site, built with HTML, CSS and JavaScript and deployed on Netlify.',['HTML','CSS','JavaScript']]];
+const cats=['All',...new Set(P.map(p=>p[1]))];let cat='All',cur=0;
+function drawF(){const f=$('#filters');f.innerHTML='';cats.forEach(c=>{const b=document.createElement('button');b.className='tab';b.textContent=c;b.setAttribute('aria-pressed',c===cat);
+b.onclick=()=>{cat=c;drawF();drawL();const first=P.findIndex(p=>cat==='All'||p[1]===cat);pick(first)};f.append(b)})}
+function drawL(){const l=$('#plist');l.innerHTML='';P.forEach((p,i)=>{if(cat!=='All'&&p[1]!==cat)return;const b=document.createElement('button');b.className='pi';
+b.innerHTML=`<span>${p[0]}</span><small>${p[1]}</small>`;b.setAttribute('aria-current',i===cur);b.onclick=()=>pick(i);l.append(b)})}
+function pick(i){cur=i;const p=P[i];$('#pd').innerHTML=`<h3>${p[0]}</h3><p>${p[3]}</p><div class="tg">${p[4].map(t=>`<span>${t}</span>`).join('')}</div><a class="btn p" href="${p[2]}" target="_blank" rel="noopener">View code on GitHub</a>`;
+[...$('#plist').children].forEach(b=>b.setAttribute('aria-current',b.firstChild.textContent===p[0]))}
+drawF();drawL();pick(0);
+
+/* skills */
+const S=[
+['Build',['Java','Python','C','HTML','CSS','JavaScript','React','Spring Boot'],'The languages and tools I use to build web projects, mostly in Java.'],
+['AI',['LLMs','GenAI','Agentic AI','RAG','Spring AI','MCP'],'What I am studying now, with the goal of becoming an AI Engineer.'],
+['Backend',['Microservices','RabbitMQ','JDBC','SQL','JUnit','Docker'],'Java backend skills: services that talk to each other, store data and are tested.']];
+let sk=0;const st=$('#stabs');
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=s[0];b.onclick=()=>{sk=i;drawS()};st.append(b)});
+function drawS(){[...st.children].forEach((b,i)=>b.setAttribute('aria-selected',i===sk));
+$('#schips').innerHTML=S[sk][1].map(t=>`<span class="chip">${t}</span>`).join('');$('#snote').textContent=S[sk][2]}
+drawS();
+
+/* copy */
+document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const v=b.dataset.c;
+try{await navigator.clipboard.writeText(v);toast('Copied '+v)}catch(e){toast('Select and copy: '+v)}});
+
+/* nav highlight + progress */
+const links=[...document.querySelectorAll('nav a.l')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['projects','skills','ai','journey','contact'].forEach(id=>io.observe(document.getElementById(id)));
+addEventListener('scroll',()=>{const h=root.scrollHeight-innerHeight;$('#bar').style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+
+/* RAG demo */
+const DOC=[
+['Vetrivel studies B.Tech Information Technology at Muthayammal Engineering College, expected 2028.','study college university degree education btech school graduate'],
+['He built a Blockchain Voting System with Spring Boot, React, JWT, OTP and SHA-256.','built build project projects voting blockchain made create'],
+['He is studying LLMs, GenAI, Agentic AI, RAG, Spring AI and MCP.','learning learn studying ai llm llms rag agentic genai mcp next goal'],
+['He knows Java, Python, C, HTML, CSS, JavaScript and React.','languages language programming code skills know python java frontend'],
+['For Java backend work he uses Microservices, RabbitMQ, JDBC, SQL, JUnit and Docker.','backend tools docker rabbitmq microservices testing database sql'],
+['He speaks Tamil fluently and English professionally.','speak tamil english communicate language languages'],
+['He has built nine projects, including an Employee Management System and a Quiz Application.','projects built build employee quiz nine many']];
+const STOP=new Set('what does where which have has his with and the are for how who can did about tell use uses vetri vetrivel'.split(' '));
+const key=w=>w.length<4?w:w.slice(0,4);
+const toks=t=>(t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>(w.length>2||w==='ai')&&!STOP.has(w)).map(key);
+const DK=DOC.map(d=>new Set(toks(d[0]+' '+d[1])));
+const ck=$('#ck');
+function drawCk(hit){ck.innerHTML='';DOC.forEach((d,i)=>{const e=document.createElement('div');const h=hit&&hit.find(x=>x[0]===i);
+if(h)e.className='hit';e.innerHTML=`<span>${d[0]}</span><small>${h?'match '+h[1]:'chunk '+(i+1)}</small>`;ck.append(e)})}
+function ask(q){q=q.trim();if(!q)return;const t=toks(q);
+const sc=DK.map((k,i)=>[i,t.filter(w=>k.has(w)).length]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,2);
+drawCk(sc);const prm=$('#prm'),ans=$('#ans');ans.textContent='';
+const ctx=sc.length?sc.map(x=>'- '+DOC[x[0]][0]).join('\n'):'(nothing relevant found)';
+prm.textContent='Use only this context to answer.\nContext:\n'+ctx+'\nQuestion: '+q;
+const a=sc.length?sc.map(x=>DOC[x[0]][0]).join(' '):'I could not find that in the documents, so I will not guess. Try asking about his studies, projects, skills or languages.';
+setTimeout(()=>{ans.textContent='Answer: '+a},RM?0:600)}
+const qs=$('#qs');['Where does he study?','What has he built?','What is he learning?','Which backend tools?'].forEach(q=>{const b=document.createElement('button');b.className='tab';b.textContent=q;b.onclick=()=>{$('#qi').value=q;ask(q)};qs.append(b)});
+$('#qf').onsubmit=e=>{e.preventDefault();ask($('#qi').value)};
+drawCk(null);
+
+/* animated background */
+(function(){const cv=$('#bg'),cx=cv.getContext('2d');let W,H,pts=[],mx=-999,my=-999,col='#00796B',f=0,sy=0,vel=0;
+const dpr=Math.min(devicePixelRatio||1,2);
+function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+const n=Math.min(80,Math.floor(W*H/17000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()*.7,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45}));if(RM)draw()}
+function draw(){cx.clearRect(0,0,W,H);cx.fillStyle=cx.strokeStyle=col;const k=1+Math.min(vel,40)*.08,boost=1+Math.min(vel,40)*.03;
+const R=pts.map(p=>{let ry=((p.y-sy*p.z*.45)%H+H)%H;const dx=p.x-mx,dy=ry-my,d=Math.hypot(dx,dy);
+if(d<120&&d>0){p.x+=dx/d*1.6;p.y+=dy/d*1.6}
+if(!RM){p.x+=p.vx*k;p.y+=p.vy*k;if(p.x<0||p.x>W)p.vx*=-1}
+return[p.x,ry,p.z]});
+for(const r of R){cx.globalAlpha=.3+.4*r[2];cx.beginPath();cx.arc(r[0],r[1],1.1+r[2]*1.6,0,6.3);cx.fill()}
+for(let i=0;i<R.length;i++)for(let j=i+1;j<R.length;j++){const a=R[i],b=R[j],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+if(d<130){cx.globalAlpha=Math.min(.6,.28*boost*(1-d/130));cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}}
+for(const r of R){const d=Math.hypot(r[0]-mx,r[1]-my);if(d<150){cx.globalAlpha=.5*(1-d/150);cx.beginPath();cx.moveTo(r[0],r[1]);cx.lineTo(mx,my);cx.stroke()}}}
+function loop(){if(++f%30===1)col=getComputedStyle(root).getPropertyValue('--accent').trim()||col;vel*=.92;draw();requestAnimationFrame(loop)}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerleave',()=>{mx=my=-999});addEventListener('resize',size);
+if(!RM)addEventListener('scroll',()=>{vel+=Math.abs(scrollY-sy);sy=scrollY},{passive:true});
+size();if(!RM)loop();else{col=getComputedStyle(root).getPropertyValue('--accent').trim()||col;draw()}})();
+
+/* scroll reveal + hero parallax */
+(function(){if(RM)return;
+const sel='section h2,section .sub,.exc,.rag,.pj,.tl li,.rank,.lk,.ct,#stabs,#schips,#snote';
+const els=[...document.querySelectorAll(sel)];
+els.forEach(e=>{const sib=[...e.parentElement.children].filter(c=>c.matches(sel));e.style.setProperty('--d',Math.min(sib.indexOf(e),5)*.09+'s');e.classList.add('rv')});
+const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const e=en.target;e.classList.add('in');io2.unobserve(e);setTimeout(()=>e.classList.remove('rv','in'),1300)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(e=>io2.observe(e));
+let busy=false;addEventListener('scroll',()=>{if(scrollY<900)root.style.setProperty('--py',scrollY);
+if(busy)return;busy=true;requestAnimationFrame(()=>{busy=false;els.forEach(e=>{if(e.classList.contains('rv')&&e.getBoundingClientRect().bottom<0){e.classList.add('in');io2.unobserve(e);setTimeout(()=>e.classList.remove('rv','in'),1300)}})})},{passive:true})})();
+</script>
+</body>
+</html>
