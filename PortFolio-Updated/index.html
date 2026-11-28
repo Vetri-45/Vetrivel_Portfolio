@@ -141,7 +141,7 @@ main,footer{position:relative;z-index:1}
 
 <section id="projects"><div class="wrap">
 <h2>Projects</h2>
-<p class="sub">Nine projects, from console games to a blockchain voting system. Filter the list, then pick one.</p>
+<p class="sub">Thirteen projects, from console games to AI agents and a blockchain voting system. Filter the list, then pick one.</p>
 <div class="tabs" id="filters" role="group" aria-label="Filter projects"></div>
 <div class="pj"><div id="plist"></div><article id="pd" aria-live="polite"></article></div>
 </div></section>
@@ -255,6 +255,10 @@ if(i===steps.length-1){busy=false;this.disabled=false;this.textContent='Send ano
 /* projects */
 const P=[
 ['Blockchain Voting System','Full stack','https://github.com/Vetri-45/BLockchain','A secure online voting platform built for transparent, tamper-resistant elections. It uses JWT and OTP verification to confirm voters and SHA-256 hashing to protect each vote.',['Spring Boot','React','JWT','OTP','SHA-256']],
+['SpringBoot Agent','AI Agent','https://github.com/Vetri-45?tab=repositories&q=SpringBoot','An AI coding agent written in plain Java that builds Spring Boot projects from a plain-English request. It creates the project from start.spring.io, generates the entity, repository, service and REST controller, adds a React UI, builds with Maven, then runs and tests every endpoint. It works with a local model through Ollama or with the Groq API, and asks for approval before running any command.',['Java','Agentic AI','Ollama','Groq','Spring Boot']],
+['Portfolio Agent','AI Agent','https://github.com/Vetri-45?tab=repositories&q=portfolio','An AI agent built with Spring Boot and the Groq API. It reads PDF and Word documents with PDFBox and Apache POI and answers questions from them. Packaged with Docker and deployed on Render.',['Spring Boot','Groq API','PDFBox','Apache POI','Docker'],'https://portfolio-agent-nkcf.onrender.com'],
+['ResumeBuilder Agent','AI Agent','https://github.com/Vetri-45?tab=repositories&q=resume','A Java AI agent that tailors a resume to a job description. It uses a local LLM through Ollama to rewrite the summary, skills and project points to match the role.',['Java','LLM','Ollama','Agentic AI']],
+['RAG Document Q&A Agent','AI Agent','https://github.com/Vetri-45?tab=repositories&q=rag','An agent that answers questions about a given document. It splits the document into chunks, turns them into embeddings, retrieves the most relevant chunks and has an LLM answer using only that context. If the answer is not in the document, it says so instead of guessing.',['Java','RAG','Embeddings','LLM']],
 ['Employee Management System','Full stack','https://github.com/Vetri4533/EMS-Application','A full stack application that manages employee records, departments and attendance, with role-based access control and HR dashboards.',['Java','SQL']],
 ['Product Inventory System','Full stack','https://github.com/Vetri4533/Product-Inventory-Managament-System','An inventory tool with full CRUD operations, real-time product search, automated low-stock alerts and reporting.',['CRUD','Search','Reports']],
 ['Student Management System','Full stack','https://github.com/Vetri4533/Student_Management_System','A full stack academic portal to manage student profiles, grade records and course enrollment.',['CRUD','Records']],
@@ -268,7 +272,7 @@ function drawF(){const f=$('#filters');f.innerHTML='';cats.forEach(c=>{const b=d
 b.onclick=()=>{cat=c;drawF();drawL();const first=P.findIndex(p=>cat==='All'||p[1]===cat);pick(first)};f.append(b)})}
 function drawL(){const l=$('#plist');l.innerHTML='';P.forEach((p,i)=>{if(cat!=='All'&&p[1]!==cat)return;const b=document.createElement('button');b.className='pi';
 b.innerHTML=`<span>${p[0]}</span><small>${p[1]}</small>`;b.setAttribute('aria-current',i===cur);b.onclick=()=>pick(i);l.append(b)})}
-function pick(i){cur=i;const p=P[i];$('#pd').innerHTML=`<h3>${p[0]}</h3><p>${p[3]}</p><div class="tg">${p[4].map(t=>`<span>${t}</span>`).join('')}</div><a class="btn p" href="${p[2]}" target="_blank" rel="noopener">View code on GitHub</a>`;
+function pick(i){cur=i;const p=P[i];$('#pd').innerHTML=`<h3>${p[0]}</h3><p>${p[3]}</p><div class="tg">${p[4].map(t=>`<span>${t}</span>`).join('')}</div><a class="btn p" href="${p[2]}" target="_blank" rel="noopener">View code on GitHub</a>${p[5]?` <a class="btn" href="${p[5]}" target="_blank" rel="noopener">Live demo</a>`:''}`;
 [...$('#plist').children].forEach(b=>b.setAttribute('aria-current',b.firstChild.textContent===p[0]))}
 drawF();drawL();pick(0);
 
@@ -301,7 +305,8 @@ const DOC=[
 ['He knows Java, Python, C, HTML, CSS, JavaScript and React.','languages language programming code skills know python java frontend'],
 ['For Java backend work he uses Microservices, RabbitMQ, JDBC, SQL, JUnit and Docker.','backend tools docker rabbitmq microservices testing database sql'],
 ['He speaks Tamil fluently and English professionally.','speak tamil english communicate language languages'],
-['He has built nine projects, including an Employee Management System and a Quiz Application.','projects built build employee quiz nine many']];
+['He has built thirteen projects, including an Employee Management System and a Quiz Application.','projects built build employee quiz thirteen many'],
+['He built AI agents: a SpringBoot Agent that creates Spring Boot projects, a Portfolio Agent, a ResumeBuilder Agent and a RAG document Q&A agent.','agent agents agentic built build project projects springboot resume portfolio rag made create']];
 const STOP=new Set('what does where which have has his with and the are for how who can did about tell use uses vetri vetrivel'.split(' '));
 const key=w=>w.length<4?w:w.slice(0,4);
 const toks=t=>(t.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>(w.length>2||w==='ai')&&!STOP.has(w)).map(key);
