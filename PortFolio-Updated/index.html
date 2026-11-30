@@ -199,8 +199,7 @@ main,footer{position:relative;z-index:1}
 <h2>Find me online</h2>
 <p class="sub">Code, practice and profiles.</p>
 <div class="links">
-<a class="lk" href="https://github.com/Vetri4533" target="_blank" rel="noopener"><b>GitHub</b><span>Vetri4533</span></a>
-<a class="lk" href="https://linkedin.com/in/vetrivel-b-b59583352" target="_blank" rel="noopener"><b>LinkedIn</b><span>vetrivel-b-b59583352</span></a>
+<a class="lk" href="https://github.com/Vetri-45" target="_blank" rel="noopener"><b>GitHub</b><span>Vetri-45</span></a><a class="lk" href="https://linkedin.com/in/vetrivel-b-b59583352" target="_blank" rel="noopener"><b>LinkedIn</b><span>vetrivel-b-b59583352</span></a>
 <a class="lk" href="https://leetcode.com/u/Vetri_45/" target="_blank" rel="noopener"><b>LeetCode</b><span>Vetri_45</span></a>
 <a class="lk" href="https://www.codechef.com/users/vetrivel45" target="_blank" rel="noopener"><b>CodeChef</b><span>vetrivel45</span></a>
 <a class="lk" href="https://www.hackerrank.com/profile/YKOS26CC005" target="_blank" rel="noopener"><b>HackerRank</b><span>YKOS26CC005</span></a>
@@ -259,14 +258,14 @@ const P=[
 ['Portfolio Agent','AI Agent','https://github.com/Vetri-45?tab=repositories&q=portfolio','An AI agent built with Spring Boot and the Groq API. It reads PDF and Word documents with PDFBox and Apache POI and answers questions from them. Packaged with Docker and deployed on Render.',['Spring Boot','Groq API','PDFBox','Apache POI','Docker'],'https://portfolio-agent-nkcf.onrender.com'],
 ['ResumeBuilder Agent','AI Agent','https://github.com/Vetri-45?tab=repositories&q=resume','A Java AI agent that tailors a resume to a job description. It uses a local LLM through Ollama to rewrite the summary, skills and project points to match the role.',['Java','LLM','Ollama','Agentic AI']],
 ['RAG Document Q&A Agent','AI Agent','https://github.com/Vetri-45?tab=repositories&q=rag','An agent that answers questions about a given document. It splits the document into chunks, turns them into embeddings, retrieves the most relevant chunks and has an LLM answer using only that context. If the answer is not in the document, it says so instead of guessing.',['Java','RAG','Embeddings','LLM']],
-['Employee Management System','Full stack','https://github.com/Vetri4533/EMS-Application','A full stack application that manages employee records, departments and attendance, with role-based access control and HR dashboards.',['Java','SQL']],
-['Product Inventory System','Full stack','https://github.com/Vetri4533/Product-Inventory-Managament-System','An inventory tool with full CRUD operations, real-time product search, automated low-stock alerts and reporting.',['CRUD','Search','Reports']],
-['Student Management System','Full stack','https://github.com/Vetri4533/Student_Management_System','A full stack academic portal to manage student profiles, grade records and course enrollment.',['CRUD','Records']],
-['Quiz Application','Web','https://github.com/Vetri4533/Quiz-Application','An interactive JavaScript quiz with dynamic question rendering, live score tracking and timed sessions.',['JavaScript']],
+['Employee Management System','Full stack','https://github.com/Vetri-45/EMS-Application','A full stack application that manages employee records, departments and attendance, with role-based access control and HR dashboards.',['Java','SQL']],
+['Product Inventory System','Full stack','https://github.com/Vetri-45/Product-Inventory-Managament-System','An inventory tool with full CRUD operations, real-time product search, automated low-stock alerts and reporting.',['CRUD','Search','Reports']],
+['Student Management System','Full stack','https://github.com/Vetri-45/Student_Management_System','A full stack academic portal to manage student profiles, grade records and course enrollment.',['CRUD','Records']],
+['Quiz Application','Web','https://github.com/Vetri-45/Quiz-Application','An interactive JavaScript quiz with dynamic question rendering, live score tracking and timed sessions.',['JavaScript']],
 ["Vetri's ChatBot",'AI','https://github.com/Vetri-45/vetris-bot-frontend','A sample AI chatbot that answers basic-level questions. It was my first step into building AI applications.',['AI','Chatbot']],
-['Random Number Game','Java','https://github.com/Vetri4533/Random-Number-Game','A Java console game with higher/lower hints and attempt tracking, built to practise core logic and loops.',['Java','Logic']],
-['Basic Calculator','Java','https://github.com/Vetri4533/Basic-Calculator','A Core Java command-line calculator for all arithmetic operations, with input validation and exception handling.',['Core Java','Exceptions']],
-['Personal Portfolio Website','Web','https://euphonious-nasturtium-d7d6b4.netlify.app/','My first portfolio site, built with HTML, CSS and JavaScript and deployed on Netlify.',['HTML','CSS','JavaScript']]];
+['Random Number Game','Java','https://github.com/Vetri-45/Random-Number-Game','A Java console game with higher/lower hints and attempt tracking, built to practise core logic and loops.',['Java','Logic']],
+['Basic Calculator','Java','https://github.com/Vetri-45/Basic-Calculator','A Core Java command-line calculator for all arithmetic operations, with input validation and exception handling.',['Core Java','Exceptions']],
+['Personal Portfolio Website','Web','https://vetrivelportfolio-nu.vercel.app/','My first portfolio site, built with HTML, CSS and JavaScript and deployed on Netlify.',['HTML','CSS','JavaScript']]];
 const cats=['All',...new Set(P.map(p=>p[1]))];let cat='All',cur=0;
 function drawF(){const f=$('#filters');f.innerHTML='';cats.forEach(c=>{const b=document.createElement('button');b.className='tab';b.textContent=c;b.setAttribute('aria-pressed',c===cat);
 b.onclick=()=>{cat=c;drawF();drawL();const first=P.findIndex(p=>cat==='All'||p[1]===cat);pick(first)};f.append(b)})}
